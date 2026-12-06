@@ -1,0 +1,30 @@
+{
+  "name": "@roginx/deploy-kit",
+  "version": "1.0.0",
+  "description": "roginx 三仓共享部署工具链：浏览器 OAuth 登录 CLI、token 刷新凭证链、OAuth→STS 临时密钥、COS 上传/清理/一键部署原语",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janxland/deploy-kit.git"
+  },
+  "bin": {
+    "roginx-login": "bin/roginx-login.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./oauth": "./src/oauth/token.js",
+    "./cos": "./src/cos/deployDist.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md"
+  ],
+  "dependencies": {
+    "cos-nodejs-sdk-v5": "^2.14.6"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
