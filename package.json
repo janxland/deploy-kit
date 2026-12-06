@@ -1,6 +1,6 @@
 {
   "name": "@roginx/deploy-kit",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "roginx 三仓共享部署工具链：浏览器 OAuth 登录 CLI、token 刷新凭证链、OAuth→STS 临时密钥、COS 上传/清理/一键部署原语",
   "type": "module",
   "license": "MIT",

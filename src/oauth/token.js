@@ -9,7 +9,7 @@
 //   2. service account：ROGINX_CLIENT_ID + ROGINX_CLIENT_SECRET（client_credentials，CI 首选）
 //   3. 本机 ~/.roginx-cli/credentials.json（浏览器登录产物，self-hosted/本地运行）
 // 令牌只在内存；accessToken/secretId/secretKey/sessionToken 永不进日志与错误信息。
-import { readCredentials, saveCredentials } from './credentials.js';
+import { hasCredentials, readCredentials, saveCredentials } from './credentials.js';
 
 export const CLIENT_ID = 'roginx-cli';
 
