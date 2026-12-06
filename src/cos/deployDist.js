@@ -16,7 +16,8 @@
 // @param {(rel: string) => string} [opts.cacheControlFor]
 // @param {object|null} [opts.clean=null]  { retentionMs, dryRun }；null = 不清理
 // @param {string} [opts.cdnDomain]      打印用 CDN 入口域名
-// @param {object} [opts.log]            日志实现（默认 console）
+// @param {'list-buckets'|'head-bucket'|'none'} [opts.permissionCheck='list-buckets']
+//        head-bucket：桶级权限密钥（CI secrets 常见）用 headBucket 探测，getService 会 403
 import fs from 'node:fs';
 import path from 'node:path';
 import { fetchTempCredentials } from './sts.js';
@@ -39,6 +40,7 @@ export async function deployDist(opts) {
     cacheControlFor = cacheControlByHash,
     clean = null,
     cdnDomain,
+    permissionCheck = 'list-buckets',
   } = opts;
 
   if (!fs.existsSync(distDir)) {
@@ -79,14 +81,22 @@ export async function deployDist(opts) {
   }
 
   // 权限检查
-  try {
-    await new Promise((resolve, reject) =>
-      cos.getService({}, (err, data) => (err ? reject(err) : resolve(data))),
-    );
-    console.log('COS 权限检查通过');
-  } catch (err) {
-    console.error('COS 权限检查失败:', err.message || err);
-    if (!anonymous) process.exit(1);
+  if (permissionCheck !== 'none') {
+    try {
+      if (permissionCheck === 'head-bucket') {
+        await new Promise((resolve, reject) =>
+          cos.headBucket({ Bucket: bucket, Region: region }, (err) => (err ? reject(err) : resolve())),
+        );
+      } else {
+        await new Promise((resolve, reject) =>
+          cos.getService({}, (err, data) => (err ? reject(err) : resolve(data))),
+        );
+      }
+      console.log('COS 权限检查通过');
+    } catch (err) {
+      console.error('COS 权限检查失败:', err.message || err);
+      if (!anonymous) process.exit(1);
+    }
   }
 
   // 清理旧产物
